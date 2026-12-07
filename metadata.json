@@ -1,0 +1,6 @@
+{
+  "name": "Prop Money Australia",
+  "description": "Australia's leading provider of compliant Australian prop money, realistic movie money banknotes, and film production currency.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
