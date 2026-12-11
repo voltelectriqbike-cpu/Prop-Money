@@ -91,6 +91,10 @@ export default function RootLayout({
   return (
     <html lang="en-AU" className={`${inter.variable} ${plusJakarta.variable} scroll-smooth`}>
       <head>
+        <meta
+          name="google-site-verification"
+          content="6Op7Aq4HnM24rcPLD3yplUvFvvOeRnOZpcFO32VrHso"
+        />
         <link rel="icon" href="/favicon.ico" sizes="any" />
       </head>
       <body className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased flex flex-col selection:bg-emerald-500 selection:text-white">
