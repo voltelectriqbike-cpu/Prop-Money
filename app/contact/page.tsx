@@ -57,7 +57,11 @@ export default function ContactPage() {
     url: `${siteConfig.url}/contact`,
     mainEntity: {
       "@type": "LocalBusiness",
+      "@id": `${siteConfig.url}/#organization`,
       name: siteConfig.name,
+      url: siteConfig.url,
+      image: siteConfig.ogImage,
+      priceRange: "$$",
       telephone: siteConfig.contact.phone,
       email: siteConfig.contact.email,
       address: {

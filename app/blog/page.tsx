@@ -54,17 +54,24 @@ export default function BlogPage() {
       "@type": "Organization",
       name: siteConfig.brandName,
       url: siteConfig.url,
+      logo: {
+        "@type": "ImageObject",
+        url: `${siteConfig.url}/logo.png`,
+      },
     },
     blogPost: articles.map((article) => ({
       "@type": "BlogPosting",
       headline: article.title,
       description: article.metaDescription,
+      image: siteConfig.ogImage,
       url: `${siteConfig.url}/${article.slug}`,
-      datePublished: article.lastUpdated,
-      dateModified: article.lastUpdated,
+      mainEntityOfPage: `${siteConfig.url}/${article.slug}`,
+      datePublished: `${article.lastUpdated}T09:00:00+11:00`,
+      dateModified: `${article.lastUpdated}T09:00:00+11:00`,
       author: {
         "@type": "Organization",
         name: siteConfig.brandName,
+        url: siteConfig.url,
       },
     })),
   };

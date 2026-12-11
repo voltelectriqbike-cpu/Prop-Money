@@ -5,8 +5,8 @@ export const siteConfig = {
   tagline: "Prop Money Australia — Cinema-Grade Polymer Notes & Film Cash Stacks",
   description:
     "Buy realistic prop money Australia wide for film, TV, music videos, and training. Polymer $5-$100 stacks with fast express dispatch.",
-  url: "https://propsmoneyaustralia.com",
-  ogImage: "https://propsmoneyaustralia.com/og-prop-money-australia.jpg",
+  url: "https://www.propsmoneyaustralia.com",
+  ogImage: "https://www.propsmoneyaustralia.com/og-prop-money-australia.jpg",
   creator: "Prop Money Australia Production Services",
   keywords: [
     "prop money australia",

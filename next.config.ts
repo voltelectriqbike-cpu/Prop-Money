@@ -32,6 +32,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'www.propsmoneyaustralia.com',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
   output: 'standalone',

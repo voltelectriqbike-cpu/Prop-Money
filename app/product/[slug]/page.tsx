@@ -98,38 +98,89 @@ export default async function ProductPage({ params }: PageProps) {
 
   const breadcrumbSchema = getBreadcrumbSchema(breadcrumbs);
 
+  const primaryImage = product.image.startsWith("http")
+    ? product.image
+    : `${siteConfig.url}${product.image}`;
+  const productImages = Array.from(
+    new Set([
+      primaryImage,
+      ...(product.gallery || []).map((img) =>
+        img.startsWith("http") ? img : `${siteConfig.url}${img}`
+      ),
+    ])
+  );
+
+  const variations =
+    product.priceVariations && product.priceVariations.length > 0
+      ? product.priceVariations
+      : [{ price: product.price, label: product.faceValueDisplay || "Standard Stack" }];
+
+  const productOffers = variations.map((v) => ({
+    "@type": "Offer",
+    name: v.label,
+    price: v.price,
+    priceCurrency: "AUD",
+    availability: product.inStock
+      ? "https://schema.org/InStock"
+      : "https://schema.org/OutOfStock",
+    itemCondition: "https://schema.org/NewCondition",
+    priceValidUntil: "2027-12-31",
+    url: `${siteConfig.url}/product/${product.slug}`,
+    seller: {
+      "@id": `${siteConfig.url}/#organization`,
+    },
+    shippingDetails: {
+      "@type": "OfferShippingDetails",
+      shippingRate: {
+        "@type": "MonetaryAmount",
+        value: 15,
+        currency: "AUD",
+      },
+      shippingDestination: {
+        "@type": "DefinedRegion",
+        addressCountry: "AU",
+      },
+      deliveryTime: {
+        "@type": "ShippingDeliveryTime",
+        handlingTime: {
+          "@type": "QuantitativeValue",
+          minValue: 0,
+          maxValue: 1,
+          unitCode: "DAY",
+        },
+        transitTime: {
+          "@type": "QuantitativeValue",
+          minValue: 0,
+          maxValue: 2,
+          unitCode: "DAY",
+        },
+      },
+    },
+  }));
+
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     url: `${siteConfig.url}/product/${product.slug}`,
-    image: product.image.startsWith("http") ? product.image : `${siteConfig.url}${product.image}`,
+    image: productImages,
     description: product.fullDescription || product.shortDescription,
     sku: product.id,
     brand: {
       "@type": "Brand",
       name: siteConfig.name,
     },
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "AUD",
-      lowPrice: Math.min(...product.priceVariations.map((v) => v.price)),
-      highPrice: Math.max(...product.priceVariations.map((v) => v.price)),
-      offerCount: product.priceVariations.length,
-      availability: product.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-      priceValidUntil: "2027-12-31",
-      url: `${siteConfig.url}/product/${product.slug}`,
-      seller: {
-        "@id": `${siteConfig.url}/#organization`,
-      },
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: product.rating,
-      reviewCount: product.reviewCount,
-      bestRating: 5,
-      worstRating: 1,
-    },
+    offers: productOffers.length === 1 ? productOffers[0] : productOffers,
+    ...(product.rating > 0 &&
+      product.reviewCount > 0 && {
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: product.rating,
+          reviewCount: product.reviewCount,
+          bestRating: 5,
+          worstRating: 1,
+        },
+      }),
   };
 
   return (

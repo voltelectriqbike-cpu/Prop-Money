@@ -80,7 +80,7 @@ export default async function PillarPage({ params }: PageProps) {
   }
 
   const breadcrumbs = [
-    { label: "Guides & Stacks", href: "/#faq" },
+    { label: "Guides & Stacks", href: "/blog" },
     { label: pillar.title, href: `/${pillar.slug}` },
   ];
 
@@ -111,8 +111,8 @@ export default async function PillarPage({ params }: PageProps) {
         url: `${siteConfig.url}/logo.png`,
       },
     },
-    datePublished: pillar.lastUpdated,
-    dateModified: pillar.lastUpdated,
+    datePublished: `${pillar.lastUpdated}T09:00:00+11:00`,
+    dateModified: `${pillar.lastUpdated}T09:00:00+11:00`,
     mainEntityOfPage: `${siteConfig.url}/${pillar.slug}`,
   };
 

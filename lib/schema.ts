@@ -53,36 +53,6 @@ export function getOrganizationSchema() {
       "@type": "Country",
       name: "Australia",
     },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Australian Prop Money Catalog",
-      itemListElement: [
-        {
-          "@type": "OfferCatalog",
-          name: "Australian Polymer Prop Stacks",
-          itemListElement: [
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Product",
-                name: "Australian $100 Polymer Prop Banknote Stack",
-                description:
-                  "High-definition replica $100 Australian prop notes featuring compliant non-negotiable film markings and double-sided camera-ready finish.",
-              },
-            },
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Product",
-                name: "Australian $50 Film Production Money Bundle",
-                description:
-                  "Premium $50 Australian prop note bundles built specifically for television, movies, commercials, and theater productions.",
-              },
-            },
-          ],
-        },
-      ],
-    },
   };
 }
 
@@ -111,17 +81,27 @@ export function getWebSiteSchema() {
 export function getBreadcrumbSchema(
   items: Array<{ name?: string; label?: string; url?: string; href?: string }>
 ) {
+  const firstHref = items[0]?.url || items[0]?.href || "";
+  const hasHome = firstHref === "/" || firstHref === siteConfig.url;
+  const normalizedItems = hasHome
+    ? items
+    : [{ name: "Home", url: "/" }, ...items];
+
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => {
+    itemListElement: normalizedItems.map((item, index) => {
       const name = item.name || item.label || "";
       const rawUrl = item.url || item.href || "/";
       return {
         "@type": "ListItem",
         position: index + 1,
         name,
-        item: rawUrl.startsWith("http") ? rawUrl : `${siteConfig.url}${rawUrl}`,
+        item: rawUrl.startsWith("http")
+          ? rawUrl
+          : rawUrl === "/"
+            ? siteConfig.url
+            : `${siteConfig.url}${rawUrl}`,
       };
     }),
   };
@@ -166,10 +146,6 @@ export function getServiceSchema({
     areaServed: {
       "@type": "Country",
       name: "Australia",
-    },
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: title,
     },
     image: image || `${siteConfig.url}/og-prop-money-australia.jpg`,
   };
